@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+body { background: #090B10; color: #F4F6FA; }
+:focus-visible { outline: 2px solid #AFC7E8; outline-offset: 2px; }
+
+/* Esfera del asistente: estados idle / listening / thinking / speaking / error */
+.orb {
+  width: var(--orb, 160px); aspect-ratio: 1; border-radius: 9999px;
+  background: radial-gradient(circle at 30% 28%, #eef4ff, #AFC7E8 32%, #2a3a56 68%, #0b1020);
+  box-shadow: 0 0 70px #afc7e855; animation: orb-breathe 6s ease-in-out infinite;
+}
+.orb[data-state="listening"] { animation: orb-pulse 1.4s ease-out infinite; }
+.orb[data-state="thinking"] { animation: orb-think 3s linear infinite; }
+.orb[data-state="speaking"] { animation: orb-pulse .8s ease-in-out infinite; }
+.orb[data-state="error"] { filter: grayscale(1); box-shadow: 0 0 40px #9AA5B544; animation: none; }
+@keyframes orb-breathe { 50% { transform: scale(1.04); box-shadow: 0 0 90px #afc7e877; } }
+@keyframes orb-pulse { 0% { box-shadow: 0 0 0 0 #afc7e888; } 100% { box-shadow: 0 0 0 40px #afc7e800; } }
+@keyframes orb-think { to { filter: hue-rotate(40deg) brightness(1.1); transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orb, .orb[data-state] { animation: none; } }
